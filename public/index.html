@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema escolar - Actividad 31</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <h1>Sistema escolar</h1>
+    <p>Actividad 31: CRUD completo de alumnos</p>
+    <p>Atendiendo peticiones en http://localhost:8081</p>
+    <nav class="menu">
+        <a href="/">Inicio</a>
+        <a href="/login.html">Login</a>
+        <a href="/alumnos.html">Alumnos</a>
+        <a href="/materias.html">Materias</a>
+        <a href="/registro.html">Registrar alumno</a>
+        <a href="/json.html">Práctica JSON</a>
+    </nav>
+    <p><img src="/imagenes/ejemplo.svg" alt="Imagen de ejemplo servida desde public/" width="180"></p>
+    <p data-js>JavaScript no cargado.</p>
+    <section id="consultar-api" class="tarjeta">
+        <h2>Consultar API</h2>
+        <p>Pulsa un botón para consultar una ruta de la Actividad 24 sin recargar la página.</p>
+        <div class="acciones-api">
+            <button type="button" data-endpoint="/api/hola">Hola</button>
+            <button type="button" data-endpoint="/api/hora">Hora</button>
+            <button type="button" data-endpoint="/api/version">Versión</button>
+            <button type="button" data-endpoint="/api/status">Estado</button>
+        </div>
+        <p id="resultado-api" class="resultado-api" aria-live="polite">Todavía no se ha consultado ninguna ruta.</p>
+    </section>
+    <section id="registro" class="tarjeta">
+        <h2>Registrar o editar alumno</h2>
+        <form id="formulario-registro" action="/api/alumnos" method="post">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" required>
+
+            <label for="edad">Edad</label>
+            <input id="edad" name="edad" type="number" min="0" max="120" step="1" required>
+
+            <label for="matricula">Matrícula</label>
+            <input id="matricula" name="matricula" type="text" required>
+
+            <button type="submit">Registrar</button>
+        </form>
+        <p id="resultado-formulario" class="resultado-api" aria-live="polite"></p>
+    </section>
+    <section id="lista" class="tarjeta">
+        <h2>Alumnos registrados</h2>
+        <button type="button" id="btn-actualizar">Actualizar</button>
+        <table id="tabla-alumnos">
+            <thead>
+                <tr>
+                    <th>Matrícula</th>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <p id="tabla-estado" class="resultado-api" aria-live="polite">Cargando...</p>
+    </section>
+    <section id="resumen" class="tarjetas">
+        <div class="card">
+            <h3>Total alumnos</h3>
+            <p id="total-alumnos">0</p>
+        </div>
+        <div class="card">
+            <h3>Promedio de edades</h3>
+            <p id="promedio-general">—</p>
+        </div>
+        <div class="card">
+            <h3>Último registrado</h3>
+            <p id="ultimo-alumno">—</p>
+        </div>
+    </section>
+    <footer>Actividad 31 - CRUD completo con sockets TCP en C++</footer>
+    <script src="/js/app.js" defer></script>
+</body>
+</html>

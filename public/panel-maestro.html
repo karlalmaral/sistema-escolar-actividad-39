@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del maestro - Actividad 39</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <h1>Panel del maestro</h1>
+    <nav class="menu">
+        <a href="/">Inicio</a>
+        <a href="/login.html">Login</a>
+        <a href="/alumnos.html" data-rol="admin,maestro">Alumnos</a>
+        <a href="/materias.html">Materias</a>
+    </nav>
+    <main class="tarjeta">
+        <p>Sesión iniciada como <strong id="usuario-nombre">verificando…</strong> (<span id="usuario-rol">…</span>).</p>
+        <p>Has llegado aquí con el rol <strong>maestro</strong>.</p>
+        <div class="acciones-api">
+            <button type="button" id="btn-ver-calificaciones" data-rol="admin,maestro,alumno">Ver calificaciones</button>
+            <button type="button" id="btn-probar-eliminar" data-rol="admin">Eliminar usuario</button>
+        </div>
+        <form id="form-calificacion" data-rol="admin,maestro">
+            <h3>Registrar calificación</h3>
+            <label for="calif-alumno">Usuario del alumno</label>
+            <input type="text" id="calif-alumno" placeholder="ana_lopez" required>
+            <label for="calif-materia">Materia</label>
+            <input type="text" id="calif-materia" placeholder="Programación" required>
+            <label for="calif-valor">Calificación (0 - 10)</label>
+            <input type="number" id="calif-valor" min="0" max="10" step="0.1" required>
+            <button type="submit">Guardar calificación</button>
+        </form>
+        <pre id="resultado-permisos" class="resultado-api" aria-live="polite">Selecciona una acción para probar autorización por rol.</pre>
+        <p><button type="button" id="btn-logout">Cerrar sesión</button></p>
+    </main>
+    <footer>Actividad 39 - Roles y autorización</footer>
+    <script src="/js/app.js" defer></script>
+</body>
+</html>

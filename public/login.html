@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - Actividad 38</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <h1>Iniciar sesión</h1>
+    <nav class="menu">
+        <a href="/">Inicio</a>
+        <a href="/login.html">Login</a>
+        <a href="/registro.html">Registro</a>
+        <a href="/alumnos.html">Alumnos</a>
+        <a href="/materias.html">Materias</a>
+    </nav>
+    <main class="tarjeta login-container">
+        <form id="form-login">
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" name="usuario" autocomplete="username" required>
+
+            <label for="contrasena">Contraseña:</label>
+            <input type="password" id="contrasena" name="contrasena" autocomplete="current-password" required>
+
+            <button type="submit" id="btn-login">Iniciar sesión</button>
+        </form>
+
+        <p id="login-mensaje" class="mensaje" role="status" aria-live="polite"></p>
+        <p class="login-enlaces"><a href="/registro.html">¿No tienes cuenta? Regístrate</a></p>
+    </main>
+    <footer>Actividad 38 - Sesiones mediante cookies</footer>
+    <script src="/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Archivos a ignorar
+servidor
+*.o
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.exe
+core
+*.out
